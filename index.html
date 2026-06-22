@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SeekerCraft — Shoot. Build. Conquer. A Peggle-style game on Solana Mobile</title>
+  <meta name="description" content="SeekerCraft is a Peggle-style physics game built natively for the Solana Seeker: shoot SKR pegs, build &amp; publish levels, duel players and earn 160+ on-chain achievements." />
+  <meta name="theme-color" content="#8b5cf6" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SeekerCraft — Shoot. Build. Conquer." />
+  <meta property="og:description" content="A Peggle-style physics game built natively for Solana Mobile, with SKR token integration, a level editor, PvP duels and 160+ achievements." />
+  <meta property="og:image" content="assets/banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@SeekerCraftApp" />
+
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--2" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--3" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <header class="nav" id="top">
+    <a class="nav__brand" href="#top" aria-label="SeekerCraft home">
+      <img src="assets/logo.png" alt="SeekerCraft logo" class="nav__logo" />
+      <span class="nav__name">SeekerCraft</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#play">How to play</a>
+      <a href="#powerups">Power-ups</a>
+      <a href="#skr">SKR</a>
+    </nav>
+    <a class="btn btn--primary nav__cta" href="#download">Get the game</a>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__copy reveal">
+        <span class="pill">
+          <span class="pill__dot"></span>
+          Peggle-style physics · built for Solana Seeker
+        </span>
+        <h1 class="hero__title">
+          Shoot. <span class="grad-p">Build.</span> <span class="grad-t">Conquer.</span>
+        </h1>
+        <p class="hero__sub">
+          A full-blown arcade physics game, Solana-native to the core. Fire balls at golden
+          SKR pegs, craft your own levels, duel players head-to-head and unlock
+          <strong>160+ on-chain achievements</strong> — all from your Seeker.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary btn--lg" href="#download">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 3l14 9-14 9z"/></svg>
+            Get it on Seeker
+          </a>
+          <a class="btn btn--ghost btn--lg" href="https://github.com/DuckerForge" rel="noopener" target="_blank">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.85.09-.67.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.01 10.01 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+            GitHub
+          </a>
+        </div>
+        <ul class="hero__trust">
+          <li><strong>On-chain</strong> scores &amp; unlocks</li>
+          <li><strong>SKR</strong> token tips</li>
+          <li><strong>60fps</strong> Skia physics</li>
+        </ul>
+      </div>
+
+      <!-- HERO visual: game board + mascot -->
+      <div class="hero__stage reveal">
+        <div class="board">
+          <div class="board__cannon" aria-hidden="true"></div>
+          <div class="board__aim" aria-hidden="true"></div>
+          <img class="peg peg--a" src="assets/pegs/skr.png" alt="" />
+          <img class="peg peg--b" src="assets/pegs/peg_gold.png" alt="" />
+          <img class="peg peg--c" src="assets/pegs/sol.png" alt="" />
+          <img class="peg peg--d" src="assets/pegs/Multiply.png" alt="" />
+          <img class="peg peg--e" src="assets/pegs/skr.png" alt="" />
+          <img class="peg peg--f" src="assets/pegs/peg_gold.png" alt="" />
+          <img class="peg peg--g" src="assets/pegs/sol.png" alt="" />
+          <div class="board__combo">x10 COMBO!</div>
+          <div class="board__bucket" aria-hidden="true"></div>
+        </div>
+        <img class="mascot" src="assets/mascot.png" alt="SeekerCraft duck mascot" />
+        <div class="stage-glow" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- STRIP -->
+    <section class="strip" aria-label="Highlights">
+      <div class="strip__item"><b>160+</b><span>Achievements</span></div>
+      <div class="strip__item"><b>7</b><span>Peg types</span></div>
+      <div class="strip__item"><b>5</b><span>Power-ups</span></div>
+      <div class="strip__item"><b>PvP</b><span>On-chain duels</span></div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="section__head reveal">
+        <span class="eyebrow">Features</span>
+        <h2>A real game — not a DeFi wrapper</h2>
+        <p>Every interaction is Solana-native, wrapped in addictive arcade physics.</p>
+      </div>
+      <div class="grid">
+        <article class="card reveal">
+          <img class="card__ico" src="assets/icons/play.png" alt="" />
+          <h3>Peggle-style physics</h3>
+          <p>Drag-and-release aiming, cinematic slow-mo on the last peg, moving buckets and combos up to a 10× multiplier.</p>
+        </article>
+        <article class="card reveal">
+          <img class="card__ico" src="assets/icons/NewGame.png" alt="" />
+          <h3>Level Editor</h3>
+          <p>A 12×16 grid with 7 peg types — curves, vortexes, teleporters and moving walls. Publish to the community for a small SOL fee.</p>
+        </article>
+        <article class="card reveal">
+          <img class="card__ico" src="assets/icons/Browse.png" alt="" />
+          <h3>Community Marketplace</h3>
+          <p>Browse and play levels built by other players, rate them 1–5 stars and follow a real-time activity feed.</p>
+        </article>
+        <article class="card reveal">
+          <img class="card__ico" src="assets/icons/duel.png" alt="" />
+          <h3>PvP Duels</h3>
+          <p>Challenge anyone on the leaderboard. Both players take the same level — highest score wins, submitted on-chain.</p>
+        </article>
+        <article class="card reveal">
+          <img class="card__ico" src="assets/icons/coppa.png" alt="" />
+          <h3>160+ Achievements</h3>
+          <p>Seven categories and four rarity tiers — Common to Legendary — with on-chain unlocks you truly own.</p>
+        </article>
+        <article class="card reveal">
+          <img class="card__ico" src="assets/icons/tips.png" alt="" />
+          <h3>Tip with SKR</h3>
+          <p>Reward level creators with SKR tokens — 90% straight to the creator. SPL transfers via Mobile Wallet Adapter.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- POWER-UPS -->
+    <section class="section section--tight" id="powerups">
+      <div class="section__head reveal">
+        <span class="eyebrow">Power-ups</span>
+        <h2>Five ways to break the board</h2>
+      </div>
+      <div class="powerups">
+        <div class="pu reveal"><span class="pu__ico">⚡</span><b>Multiball</b><span>Split into extra balls</span></div>
+        <div class="pu reveal"><span class="pu__ico">🔥</span><b>Fireball</b><span>Smash through pegs</span></div>
+        <div class="pu reveal"><span class="pu__ico">🪣</span><b>Slow Bucket</b><span>Easier free-ball catches</span></div>
+        <div class="pu reveal"><span class="pu__ico">🎯</span><b>Long Shot</b><span>Precision aim guide</span></div>
+        <div class="pu reveal"><span class="pu__ico">🌀</span><b>Vortex</b><span>Bend the ball's path</span></div>
+      </div>
+    </section>
+
+    <!-- HOW TO PLAY -->
+    <section class="section" id="play">
+      <div class="section__head reveal">
+        <span class="eyebrow">How to play</span>
+        <h2>From wallet to high score in seconds</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step__n">1</span>
+          <h3>Connect your wallet</h3>
+          <p>Sign in with Mobile Wallet Adapter on your Seeker. Your scores, levels and unlocks are tied to your wallet.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__n">2</span>
+          <h3>Clear the SKR pegs</h3>
+          <p>Drag to aim, release to fire. Hit every golden SKR peg to win, with a cinematic slow-mo on the final shot.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__n">3</span>
+          <h3>Stack combos &amp; power-ups</h3>
+          <p>Chain hits for up to 10×, grab Multiball and Fireball, and catch the moving bucket for free bonus balls.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__n">4</span>
+          <h3>Build, duel &amp; earn</h3>
+          <p>Craft your own levels, challenge players to duels and unlock on-chain achievements as you climb the leaderboard.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- SKR INTEGRATION -->
+    <section class="section" id="skr">
+      <div class="skr">
+        <div class="skr__copy reveal">
+          <span class="eyebrow">SKR token integration</span>
+          <h2>Real utility for the Seeker token</h2>
+          <p>SeekerCraft puts SKR at the heart of the game — not bolted on, but woven through play.</p>
+          <ul class="skr__list">
+            <li><b>90% to creators</b> — tip level builders in SKR, with only 10% to the dev fund.</li>
+            <li><b>Golden SKR pegs</b> — clear them all to win each level.</li>
+            <li><b>On-chain everything</b> — SPL transfers, auto-created token accounts, full TX preview before signing.</li>
+            <li><b>Donation milestones</b> — tipping unlocks exclusive achievements.</li>
+          </ul>
+          <a class="btn btn--primary btn--lg" href="#download">Start playing</a>
+        </div>
+        <div class="skr__art reveal">
+          <img src="assets/pegs/skr.png" alt="" class="skr__peg skr__peg--1" />
+          <img src="assets/pegs/peg_gold.png" alt="" class="skr__peg skr__peg--2" />
+          <img src="assets/pegs/sol.png" alt="" class="skr__peg skr__peg--3" />
+          <img src="assets/logo.png" alt="SeekerCraft" class="skr__logo" />
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD CTA -->
+    <section class="cta" id="download">
+      <div class="cta__inner reveal">
+        <img src="assets/logo.png" alt="SeekerCraft" class="cta__logo" />
+        <h2>Play. Build. Compete. Earn. Tip.</h2>
+        <p>All on-chain. All on Seeker. Grab SeekerCraft on the Solana dApp Store and take your first shot.</p>
+        <div class="cta__btns">
+          <a class="btn btn--primary btn--lg" href="https://store.solanamobile.com/" rel="noopener" target="_blank">
+            🎮 Get it on Solana Seeker
+          </a>
+          <a class="btn btn--ghost btn--lg" href="https://x.com/SeekerCraftApp" rel="noopener" target="_blank">
+            Follow @SeekerCraftApp
+          </a>
+        </div>
+        <p class="cta__fine">com.duckerforge.seekercraft · Solana Mainnet · Mobile Wallet Adapter</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__brand">
+      <img src="assets/logo.png" alt="" class="footer__logo" />
+      <div>
+        <b>SeekerCraft</b>
+        <span>by DuckerForge</span>
+      </div>
+    </div>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="#features">Features</a>
+      <a href="#play">How to play</a>
+      <a href="#powerups">Power-ups</a>
+      <a href="https://github.com/DuckerForge" rel="noopener" target="_blank">GitHub</a>
+      <a href="https://x.com/SeekerCraftApp" rel="noopener" target="_blank">X / Twitter</a>
+    </nav>
+    <p class="footer__copy">© 2026 DuckerForge · Shoot. Build. Conquer.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
